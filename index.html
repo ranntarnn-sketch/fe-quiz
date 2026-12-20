@@ -108,10 +108,11 @@ function home(){
  <div class="lbl">問題数</div><div class="seg n3">${CNTS.map(([v,t])=>`<button data-cnt="${v}" aria-pressed="${pf.cnt===v}">${t}</button>`).join('')}</div>
  <p class="small">問題文と正解は、IPA（独立行政法人情報処理推進機構）が公開している基本情報技術者試験 科目A 公開問題（令和5〜8年度）からのものです。図や表は画面で見やすいように作り直しています（一部改変）。図がないと解けない問題は入れていません。解説はClaudeが書いたもので、IPAの解説ではありません。記録はこの端末にだけ保存されます。</p>
  <div id="rs">${st.tot?'<button class="link" id="rsb">記録を消す</button>':''}</div>
- </div><div class="dock"><button class="pri" id="go">はじめる（${Math.min(pf.cnt,n)}問）</button>${w?`<button class="sec" id="gw">間違えた問題だけ（${Math.min(pf.cnt,w)}問）</button>`:''}</div></div>`;
+ </div><div class="dock"><button class="pri" id="go">はじめる（${Math.min(pf.cnt,n)}問）</button>${w?`<button class="sec" id="gw">間違えた問題だけ（${Math.min(pf.cnt,w)}問）</button>`:''}<button class="sec" id="gt">テーマ別に学ぶ（用語まとめ・出し直しつき）</button></div></div>`;
  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{pf.cat=b.dataset.cat;save();home()});
  app.querySelectorAll('[data-cnt]').forEach(b=>b.onclick=()=>{pf.cnt=+b.dataset.cnt;save();home()});
  $('#go').onclick=()=>start(false);
+ $('#gt').onclick=()=>{location.href='themes.html'};
  const gw=$('#gw');if(gw)gw.onclick=()=>start(true);
  const rsb=$('#rsb');if(rsb)rsb.onclick=()=>{$('#rs').innerHTML='<div class="conf">記録をすべて消しますか？<button id="ry">消す</button><button id="rn">やめる</button></div>';$('#ry').onclick=()=>{st={wrong:[],tot:0,ok:0};save();home()};$('#rn').onclick=home};
  window.scrollTo(0,0);
