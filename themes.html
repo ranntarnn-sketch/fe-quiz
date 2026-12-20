@@ -89,6 +89,7 @@ h2{font-size:24px;line-height:1.3;margin:14px 0 6px;font-weight:800}
 .imp p{margin:0 0 10px;font-size:15px}.cel{font-weight:700;color:var(--ac);font-size:18px}
 .dock .sec{background:var(--card)}
 a.link{display:inline-block;line-height:44px}
+.fb .ot p+p{margin-top:4px}
 </style>
 </head>
 <body>
@@ -197,8 +198,8 @@ function pick(k){
  if(ok)hit(q.id);else{miss(q.id);if(st.chk[q.t]&&!st.perf[q.t])delete st.chk[q.t]}
  save();
  app.querySelectorAll('.ch').forEach(b=>{b.disabled=true;const j=+b.dataset.k;if(j===q.a)b.classList.add('right');else if(j===k)b.classList.add('bad')});
- $('#fb').innerHTML=`<div class="fb${ok?'':' ng'}"><h3>${ok?'正解':'不正解　正解は'+L[q.a]}</h3><div class="exl">解説</div><p id="ex"></p>${q.ot?'<div class="exl">ほかの選択肢</div><p id="ot"></p>':''}${ok?'':'<div class="exl">この問題は翌日と3日後にもう一度出ます</div>'}</div>`;
- $('#ex').textContent=q.ex;if(q.ot)$('#ot').textContent=q.ot;
+ $('#fb').innerHTML=`<div class="fb${ok?'':' ng'}"><h3>${ok?'正解':'不正解　正解は'+L[q.a]}</h3><div class="exl">解説</div><p id="ex"></p>${q.ot?'<div class="exl">ほかの選択肢</div><div id="ot" class="ot"></div>':''}${ok?'':'<div class="exl">この問題は翌日と3日後にもう一度出ます</div>'}</div>`;
+ $('#ex').textContent=q.ex;if(q.ot){const o=$('#ot');q.ot.split(/(?<=。)(?=[アイウエ][ ・：])/).forEach(t=>{const e=document.createElement('p');e.textContent=t;o.appendChild(e)})}
  $('#dk').hidden=false;
  $('#fb').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
